@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each path of order one is included. A singleton selection, the full set of vertices and irregular subsets are all included.",
+      "clause": "all-positive-orders-and-induced-sets",
+      "conclusion": "For every such choice the induced graph realization must satisfy one of the two space alternatives in the target.",
+      "definitions": "A set of vertex pairs represents the induced subgraph by keeping exactly the product edges whose endpoints both lie in the set.",
+      "dependencies": "The binders use natural numbers, finite index types and sets. The edges and realization on each selected set are specified within the target.",
+      "hypotheses": "Strict positivity for both orders and nonemptiness of the chosen set are the only domain restrictions.",
+      "nonvacuity": "The vertex with first index zero in each coordinate provides an example of a permissible singleton for each positive pair of orders.",
+      "quantifiers": "The universal binders range over each pair of positive natural orders and every selected vertex set. The scope includes all pairs with both orders at least five.",
+      "scope_and_credit": "This is the expansion of Carnero Bravo’s hereditary class in Question Thirty-two, using the positive path orders of Theorem Thirty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the graph has a single vertex and neither successor equation holds for that vertex with itself.",
+      "clause": "path-vertex-and-edge-model",
+      "conclusion": "The relation holds exactly for consecutive vertices, with one successor equation for each orientation.",
+      "definitions": "Adding one to a finite index value produces the paper’s vertex number. Either successor equation says the transported labels differ by exactly one.",
+      "dependencies": "Finite index values and addition in the natural numbers supply the complete adjacency calculation.",
+      "hypotheses": "Membership in the finite index type supplies the bounds on the two labels, and the outer binders supply positivity of the path order.",
+      "nonvacuity": "At any order at least two the finite indices zero and one form an edge, which transports to the first two labels in the paper.",
+      "quantifiers": "The local path rule applies to every pair of indices in either path factor, at each positive order.",
+      "scope_and_credit": "This is the path definition on page two of Carnero Bravo’s paper, applied separately to both factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertex pairs have no edge. If a factor has order one, the remaining factor provides exactly the possible steps.",
+      "clause": "strong-product-adjacency",
+      "conclusion": "The resulting vertex pairs are adjacent exactly when one coordinate makes a path step with the other fixed, or both make path steps.",
+      "definitions": "The first two alternatives give the Cartesian edges. The third gives the categorical edges, completing the union that defines the strong product.",
+      "dependencies": "The product adjacency uses only coordinate access, equality, the local path relation and disjunction.",
+      "hypotheses": "The coordinates are vertices of the two path factors. Every adjacency alternative requires a path edge in at least one coordinate.",
+      "nonvacuity": "When both orders are at least two, edges with one changing coordinate and edges with two changing coordinates both occur.",
+      "quantifiers": "The adjacency test applies to every pair of vertices of the full product. Its restriction to the selected subset determines adjacency there.",
+      "scope_and_credit": "The strong product is the product used by Carnero Bravo in Section Five. Its edge set is defined in the second section on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton selection yields a single coordinate vertex. Zero coordinates allow faces of simplices and allow vertices outside the selected set to be present in the ambient indexing type.",
+      "clause": "realization-of-the-induced-independence-complex",
+      "conclusion": "Exactly the supported weight vectors of independent nonempty faces appear as points, with the topology inherited from the ambient real coordinate space.",
+      "definitions": "The subtype of the real coordinate product is the ordinary barycentric realization, with positive support a face of the induced graph’s independence complex.",
+      "dependencies": "The subtype uses the finite sum over the vertex type and the ordinary topology on a finite family of real coordinates.",
+      "hypotheses": "Nonnegative coordinates sum to one. Every positive coordinate lies in the induced set and no two vertices of the positive support share an edge.",
+      "nonvacuity": "An element of any selected nonempty set yields a unit coordinate vector. The loopless product relation makes that support independent.",
+      "quantifiers": "The weight function assigns a real coordinate to every product vertex. The last two conditions test every positive coordinate and every pair of positive coordinates.",
+      "scope_and_credit": "The independent faces are defined by Carnero Bravo on page three. The paper identifies complexes with their realizations on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is admitted. The empty family produces the distinguished point and a family of one zero dimensional sphere yields the usual two point sphere.",
+      "clause": "ordinary-wedge-of-standard-spheres",
+      "conclusion": "Each nonbasepoint is retained separately, and every chosen basepoint lies in the same quotient class as the distinguished point.",
+      "definitions": "Each sphere is the Euclidean unit sphere in one higher dimension. The topology on the wedge is the quotient topology of the disjoint union of the spheres and the distinguished point.",
+      "dependencies": "The construction uses the local Euclidean sphere definition, the topology of sum and dependent sum types and the coinduced topology on the quotient.",
+      "hypotheses": "The sphere family carries the topology of its tagged union with the distinguished point. The coinduced topology on the quotient is the topology for the basepoint identification.",
+      "nonvacuity": "The distinguished point gives a quotient point for every family. Euclidean unit spheres in each allowed dimension admit a basepoint.",
+      "quantifiers": "The existential witnesses choose an index type for the spheres, a natural number dimension for each index and one basepoint in every sphere.",
+      "scope_and_credit": "The wedge alternative in property SP is on page three. The complete graph examples on page ten explicitly use zero dimensional spheres.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one vertex induced graph realizes a point and fits contractibility. A two vertex induced edge realizes two points and fits a zero dimensional sphere.",
+      "clause": "contractible-or-unsuspended-wedge",
+      "conclusion": "The two alternatives give the unsuspended homotopy type asked for by the source. The proposition asserts the affirmative answer to the source question.",
+      "definitions": "ContractibleSpace is the contractibility alternative. The nonempty type of homotopy equivalences states existence of an equivalence with the quotient wedge.",
+      "dependencies": "Mathlib supplies contractible spaces and homotopy equivalences. The realization and the wedge space used by those types are constructed explicitly.",
+      "hypotheses": "The realization comes from the selected induced graph with the original adjacency and ordinary topology, under the positive orders and nonempty selection.",
+      "nonvacuity": "The alternatives describe actual realized spaces, which have a point whenever the selected set contains a vertex.",
+      "quantifiers": "The disjunction is required for every permitted induced set of every pair of positive path orders. A wedge family may depend on the selected set.",
+      "scope_and_credit": "Carnero Bravo’s Question Thirty-two asks for this hereditary SP assertion in all widths. Theorem Thirty-three and Corollary Thirty-four concern the full product only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20b717d866663ce8073202e784164bc3a0b3b4573501bc92ec8fd89e4af71c73",
+  "repository": "lean4human/L4H-20261211-073726-6408-HereditarySphereWedgesForStrongProductsOfPaths",
+  "reviewer_operation": "site-review-Ug5OZ-LOHxQEddTaZGJjmrhG6cDaL9M_-_ccMxqq-e0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Andrés Carnero Bravo’s Question Thirty-two asks whether Theorem Thirty-one extends to every second factor order. The theorem and the hereditary definition in the preliminaries give all positive first orders and every nonempty induced vertex set, with the ordinary realization convention supported by the examples of paths and complete graphs. The six clauses account for the universal domain, both adjacency definitions, the geometric realization, the ordinary sphere wedge and the unsuspended disjunction. The entire product is included by selecting every vertex. The later whole product question and the lexicographic product question have separate original statements.",
+  "source_digest": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07",
+  "target_id": "proposition"
+}

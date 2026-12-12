@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Explicitly, for every $n,m\\ge 1$ and every nonempty vertex set $S\\subseteq V(P_n)\\times V(P_m)$, let $H=(P_n\\boxtimes P_m)[S]$ be the induced subgraph on $S$. Is the geometric realization of the independence complex $I(H)$ either contractible or homotopy equivalent to a wedge of spheres?",
+      "id": "all-positive-orders-and-induced-sets",
+      "lean_fragment": "∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (S : Set (Fin n × Fin m)), S.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_k$ has vertex set $\\{1,\\dots,k\\}$ and edges between consecutive integers.",
+      "id": "path-vertex-and-edge-model",
+      "lean_fragment": "let pathAdj (k : ℕ) (a b : Fin k) : Prop :=\n    a.val + 1 = b.val ∨ b.val + 1 = a.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the strong product, two distinct pairs are adjacent exactly when, in each coordinate, their entries are equal or adjacent in the corresponding path.",
+      "id": "strong-product-adjacency",
+      "lean_fragment": "let strongAdj (n m : ℕ) (a b : Fin n × Fin m) : Prop :=\n    (pathAdj n a.1 b.1 ∧ a.2 = b.2) ∨\n    (a.1 = b.1 ∧ pathAdj m a.2 b.2) ∨\n    (pathAdj n a.1 b.1 ∧ pathAdj m a.2 b.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $S$ may have any shape, including the full vertex set. The faces of $I(H)$ are the independent vertex sets of $H$.",
+      "id": "realization-of-the-induced-independence-complex",
+      "lean_fragment": "let IndependenceSpace := {w : (Fin n × Fin m) → ℝ //\n        (∀ a, 0 ≤ w a) ∧\n        Finset.univ.sum w = 1 ∧\n        (∀ a, 0 < w a → a ∈ S) ∧\n        (∀ a b, 0 < w a → 0 < w b → ¬ strongAdj n m a b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sphere wedge identifies all chosen basepoints to a single point and allows spheres of dimension zero.",
+      "id": "ordinary-wedge-of-standard-spheres",
+      "lean_fragment": "let sphere (d : ℕ) : Type :=\n    ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (S : Set (Fin n × Fin m)), S.Nonempty →\n      let IndependenceSpace := {w : (Fin n × Fin m) → ℝ //\n        (∀ a, 0 ≤ w a) ∧\n        Finset.univ.sum w = 1 ∧\n        (∀ a, 0 < w a → a ∈ S) ∧\n        (∀ a b, 0 < w a → 0 < w b → ¬ strongAdj n m a b)}\n      ContractibleSpace IndependenceSpace ∨\n        ∃ (J : Type) (dim : J → ℕ) (base : ∀ j, sphere (dim j)),\n          let Points : Type := PUnit ⊕ (Σ j : J, sphere (dim j))\n          let isBase (p : Points) : Prop :=\n            match p with\n            | Sum.inl _ => True\n            | Sum.inr p => p.2 = base p.1\n          let identifies (p q : Points) : Prop :=\n            p = q ∨ (isBase p ∧ isBase q)\n          letI : TopologicalSpace (Quot identifies) :=\n            TopologicalSpace.coinduced (Quot.mk identifies) inferInstance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the geometric realization of the independence complex $I(H)$ either contractible or homotopy equivalent to a wedge of spheres?",
+      "id": "contractible-or-unsuspended-wedge",
+      "lean_fragment": "ContractibleSpace IndependenceSpace ∨\n        ∃ (J : Type) (dim : J → ℕ) (base : ∀ j, sphere (dim j)),\n          let Points : Type := PUnit ⊕ (Σ j : J, sphere (dim j))\n          let isBase (p : Points) : Prop :=\n            match p with\n            | Sum.inl _ => True\n            | Sum.inr p => p.2 = base p.1\n          let identifies (p q : Points) : Prop :=\n            p = q ∨ (isBase p ∧ isBase q)\n          letI : TopologicalSpace (Quot identifies) :=\n            TopologicalSpace.coinduced (Quot.mk identifies) inferInstance\n          Nonempty (IndependenceSpace ≃ₕ Quot identifies)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86bb39a5e73f67aca00935916e048175a549bf4e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses this question using the consecutive vertex adjacency of each path, the three strong product edge cases, and a geometric realization in barycentric coordinates. It gives the contractible alternative and homotopy equivalence to an ordinary wedge of spheres.",
+      "credit": "Andrés Carnero Bravo posed Question Thirty-two in Section Five of the second arXiv version of On independence complexes of graph products. His preceding theorem proves the hereditary conclusion for second factor orders one through four.",
+      "motivation": "The hereditary question asks whether the independence complex keeps a contractible or sphere wedge homotopy type when any nonempty selection of vertices is taken from a strong product of two paths of arbitrary positive orders.",
+      "statement": "For a positive integer $k$, let $P_k$ be the path on $k$ vertices. Carnero Bravo asks whether $P_n\\boxtimes P_m\\in\\mathcal{SW}$ for all positive integers $n$ and $m$.\n\nExplicitly, for every $n,m\\ge 1$ and every nonempty vertex set $S\\subseteq V(P_n)\\times V(P_m)$, let $H=(P_n\\boxtimes P_m)[S]$ be the induced subgraph on $S$. Is the geometric realization of the independence complex $I(H)$ either contractible or homotopy equivalent to a wedge of spheres?",
+      "title": "Hereditary sphere-wedge homotopy types for strong products of paths"
+    },
+    "zh": {
+      "contribution": "形式目标以连续编号刻画路径边，列出强积邻接的三种情形，用重心坐标实现独立复形，并写出可缩或同伦等价于普通球面楔的结论。",
+      "credit": "安德烈斯·卡内罗·布拉沃在《关于图积的独立复形》预印本第二版第五节提出第三十二问，并在前一条定理中证明第二因子阶数为一至四时的遗传结论。",
+      "motivation": "任选两个正阶路径图，并从强积中任选非空顶点集。原题问所得诱导子图的独立复形是否总具有可缩空间或球面楔的同伦型。",
+      "statement": "对任意正整数 $k$，记 $P_k$ 为有 $k$ 个顶点的路径图。Carnero Bravo 问，对所有正整数 $n,m$，是否都有 $P_n\\boxtimes P_m\\in\\mathcal{SW}$？\n\n展开定义，对每一对 $n,m\\ge 1$ 及每个非空顶点集 $S\\subseteq V(P_n)\\times V(P_m)$，令 $H=(P_n\\boxtimes P_m)[S]$ 为 $S$ 上的诱导子图。独立复形 $I(H)$ 的几何实现是否总是可缩，或同伦等价于一个球面楔？",
+      "title": "路径强积的遗传球面楔同伦型"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073726-6408-HereditarySphereWedgesForStrongProductsOfPaths",
+  "review_scope": {
+    "boundary_cases": "The selected vertex set may be a singleton or all vertices. The ordinary realization uses nonempty selections, the convention consistent with the examples of paths and complete graphs on page four. The zero order path appears as an auxiliary empty graph in the proof on page nineteen. The examples on page ten use zero dimensional spheres.",
+    "correspondence": {
+      "conclusion": "The geometric realization of the chosen induced graph is contractible or homotopy equivalent to an ordinary wedge of spheres. The assertion concerns the original realization before suspension.",
+      "correspondence": "Adding one to each finite index recovers the paper’s path labels. Nonnegative weights of sum one realize exactly the independent faces of the induced graph. The quotient joins the chosen basepoints of standard spheres to one point.",
+      "definitions": "Section Two defines a path by consecutive vertices and the strong product by the union of categorical and Cartesian edge sets. It defines an independence complex by its independent faces and the hereditary class by the space property on induced subgraphs.",
+      "hypotheses": "Both path orders are positive integers and the selected vertices form any nonempty subset of the full product vertex set.",
+      "reviewer": "site-review-Ug5OZ-LOHxQEddTaZGJjmrhG6cDaL9M_-_ccMxqq-e0",
+      "scope": "The target generalizes the width range in Theorem Thirty-one and keeps its hereditary conclusion. Question Thirty-five separately asks about the entire strong product. The partial results cited for Question Thirty-two retain their own ranges.",
+      "source_statement": "Question Thirty-two on page eighteen asks to extend Theorem Thirty-one on page thirteen to every second path order. The theorem already ranges over every first path order and asserts membership in the hereditary sphere wedge class."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, real coordinate spaces, Euclidean spheres, topological quotients, contractibility and homotopy equivalence. Its path and product adjacencies and realization conditions are defined inside the proposition.",
+    "domains": "Natural numbers with strict positivity model the path orders. The vertex type is the product of the two finite index types. Arbitrary sets of these pairs serve as induced vertex sets, and arbitrary small index types can index spheres of natural number dimensions.",
+    "nonvacuity": "Each positive pair of path orders gives a product vertex, and each chosen vertex gives a weight vector with one coordinate equal to one and every other coordinate zero. These vectors inhabit the realization for every allowed vertex set.",
+    "preparer": "site-publication-86bb39a5e73f67aca00935916e048175a549bf4e",
+    "reviewer": "site-review-Ug5OZ-LOHxQEddTaZGJjmrhG6cDaL9M_-_ccMxqq-e0",
+    "source_sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07",
+    "target_digest": "5f0a4ccee4dee4bf476a420cdad56f69578d506136453e6b58abfbb415bfc073"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrés Carnero Bravo"
+    ],
+    "locator": "Section Five, Question Thirty-two, page eighteen. 第五节，第三十二问，第十八页。",
+    "path": "README.md",
+    "prior_credit": "Andrés Carnero Bravo posed the question and proved the hereditary result for widths one through four in the preceding theorem. 第三十二问由 Andrés Carnero Bravo 提出，他在前一条定理中证明了宽度为一至四的遗传结论。",
+    "revision": "86bb39a5e73f67aca00935916e048175a549bf4e",
+    "sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07"
+  },
+  "source_digest": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07",
+  "sources": {
+    "README.md": {
+      "sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ContinuousMap\n\ndef wishpool_target_prop : Prop :=\n  let pathAdj (k : ℕ) (a b : Fin k) : Prop :=\n    a.val + 1 = b.val ∨ b.val + 1 = a.val\n  let strongAdj (n m : ℕ) (a b : Fin n × Fin m) : Prop :=\n    (pathAdj n a.1 b.1 ∧ a.2 = b.2) ∨\n    (a.1 = b.1 ∧ pathAdj m a.2 b.2) ∨\n    (pathAdj n a.1 b.1 ∧ pathAdj m a.2 b.2)\n  let sphere (d : ℕ) : Type :=\n    ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)\n  ∀ (n m : ℕ), 0 < n → 0 < m →\n    ∀ (S : Set (Fin n × Fin m)), S.Nonempty →\n      let IndependenceSpace := {w : (Fin n × Fin m) → ℝ //\n        (∀ a, 0 ≤ w a) ∧\n        Finset.univ.sum w = 1 ∧\n        (∀ a, 0 < w a → a ∈ S) ∧\n        (∀ a b, 0 < w a → 0 < w b → ¬ strongAdj n m a b)}\n      ContractibleSpace IndependenceSpace ∨\n        ∃ (J : Type) (dim : J → ℕ) (base : ∀ j, sphere (dim j)),\n          let Points : Type := PUnit ⊕ (Σ j : J, sphere (dim j))\n          let isBase (p : Points) : Prop :=\n            match p with\n            | Sum.inl _ => True\n            | Sum.inr p => p.2 = base p.1\n          let identifies (p q : Points) : Prop :=\n            p = q ∨ (isBase p ∧ isBase q)\n          letI : TopologicalSpace (Quot identifies) :=\n            TopologicalSpace.coinduced (Quot.mk identifies) inferInstance\n          Nonempty (IndependenceSpace ≃ₕ Quot identifies)\n",
+    "state": "preparing",
+    "target_digest": "5f0a4ccee4dee4bf476a420cdad56f69578d506136453e6b58abfbb415bfc073"
+  },
+  "target_id": "proposition"
+}
