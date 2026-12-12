@@ -16,7 +16,7 @@
         "en": {
           "statement": "For a positive integer $k$, let $P_k$ be the path on $k$ vertices. Carnero Bravo asks whether $P_n\\boxtimes P_m\\in\\mathcal{SW}$ for all positive integers $n$ and $m$.\n\nExplicitly, for every $n,m\\ge 1$ and every nonempty vertex set $S\\subseteq V(P_n)\\times V(P_m)$, let $H=(P_n\\boxtimes P_m)[S]$ be the induced subgraph on $S$. Is the geometric realization of the independence complex $I(H)$ either contractible or homotopy equivalent to a wedge of spheres?",
           "title": "Hereditary sphere-wedge homotopy types for strong products of paths",
-          "value": "A positive answer would give the sphere-wedge or contractible homotopy type for independence complexes of every induced subgraph of a strong product of two paths of arbitrary positive orders."
+          "value": "A positive answer would give the sphere-wedge or contractible homotopy type for independence complexes of every nonempty induced subgraph of a strong product of two paths of arbitrary positive orders."
         },
         "zh": {
           "statement": "对任意正整数 $k$，记 $P_k$ 为有 $k$ 个顶点的路径图。Carnero Bravo 问，对所有正整数 $n,m$，是否都有 $P_n\\boxtimes P_m\\in\\mathcal{SW}$？\n\n展开定义，对每一对 $n,m\\ge 1$ 及每个非空顶点集 $S\\subseteq V(P_n)\\times V(P_m)$，令 $H=(P_n\\boxtimes P_m)[S]$ 为 $S$ 上的诱导子图。独立复形 $I(H)$ 的几何实现是否总是可缩，或同伦等价于一个球面楔？",
@@ -31,8 +31,8 @@
         "locator": "Section Five, Question Thirty-two, page eighteen. 第五节，第三十二问，第十八页。",
         "path": "README.md",
         "prior_credit": "Andrés Carnero Bravo posed the question and proved the hereditary result for widths one through four in the preceding theorem. 第三十二问由 Andrés Carnero Bravo 提出，他在前一条定理中证明了宽度为一至四的遗传结论。",
-        "revision": "a118832608a18cd798b2d836213c72041acb3d03",
-        "sha256": "d7a4933759851a109ee03811bfc491b0f6a36f66b2debd7fee20dad1a257f183"
+        "revision": "86bb39a5e73f67aca00935916e048175a549bf4e",
+        "sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07"
       },
       "state": "preparing",
       "target_digest": "5f0a4ccee4dee4bf476a420cdad56f69578d506136453e6b58abfbb415bfc073"
