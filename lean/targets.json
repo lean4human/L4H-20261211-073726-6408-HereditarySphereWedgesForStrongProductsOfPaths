@@ -24,6 +24,30 @@
           "value": "肯定解答将表明，任意两个正阶路径图的强积中，每个非空诱导子图的独立复形都可缩或同伦等价于一个球面楔。"
         }
       },
+      "review": {
+        "boundary_cases": "The selected vertex set may be a singleton or all vertices. The ordinary realization uses nonempty selections, the convention consistent with the examples of paths and complete graphs on page four. The zero order path appears as an auxiliary empty graph in the proof on page nineteen. The examples on page ten use zero dimensional spheres.",
+        "correspondence": {
+          "conclusion": "The geometric realization of the chosen induced graph is contractible or homotopy equivalent to an ordinary wedge of spheres. The assertion concerns the original realization before suspension.",
+          "correspondence": "Adding one to each finite index recovers the paper’s path labels. Nonnegative weights of sum one realize exactly the independent faces of the induced graph. The quotient joins the chosen basepoints of standard spheres to one point.",
+          "definitions": "Section Two defines a path by consecutive vertices and the strong product by the union of categorical and Cartesian edge sets. It defines an independence complex by its independent faces and the hereditary class by the space property on induced subgraphs.",
+          "hypotheses": "Both path orders are positive integers and the selected vertices form any nonempty subset of the full product vertex set.",
+          "reviewer": "site-review-Ug5OZ-LOHxQEddTaZGJjmrhG6cDaL9M_-_ccMxqq-e0",
+          "scope": "The target generalizes the width range in Theorem Thirty-one and keeps its hereditary conclusion. Question Thirty-five separately asks about the entire strong product. The partial results cited for Question Thirty-two retain their own ranges.",
+          "source_statement": "Question Thirty-two on page eighteen asks to extend Theorem Thirty-one on page thirteen to every second path order. The theorem already ranges over every first path order and asserts membership in the hereditary sphere wedge class."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, real coordinate spaces, Euclidean spheres, topological quotients, contractibility and homotopy equivalence. Its path and product adjacencies and realization conditions are defined inside the proposition.",
+        "domains": "Natural numbers with strict positivity model the path orders. The vertex type is the product of the two finite index types. Arbitrary sets of these pairs serve as induced vertex sets, and arbitrary small index types can index spheres of natural number dimensions.",
+        "evidence": {
+          "audit_sha256": "7c2791447b81030f048f7fb3cfa954a4ef96082637aeb6b9c30db99500ef57dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20b717d866663ce8073202e784164bc3a0b3b4573501bc92ec8fd89e4af71c73"
+        },
+        "nonvacuity": "Each positive pair of path orders gives a product vertex, and each chosen vertex gives a weight vector with one coordinate equal to one and every other coordinate zero. These vectors inhabit the realization for every allowed vertex set.",
+        "preparer": "site-publication-86bb39a5e73f67aca00935916e048175a549bf4e",
+        "reviewer": "site-review-Ug5OZ-LOHxQEddTaZGJjmrhG6cDaL9M_-_ccMxqq-e0",
+        "source_sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07",
+        "target_digest": "5f0a4ccee4dee4bf476a420cdad56f69578d506136453e6b58abfbb415bfc073"
+      },
       "source": {
         "authors": [
           "Andrés Carnero Bravo"
@@ -34,7 +58,7 @@
         "revision": "86bb39a5e73f67aca00935916e048175a549bf4e",
         "sha256": "15925e566acdfc7a2b8a93dcc1b8280149a44da58df13c164abd113d52678d07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f0a4ccee4dee4bf476a420cdad56f69578d506136453e6b58abfbb415bfc073"
     }
   }
